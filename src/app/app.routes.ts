@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { title } from 'process';
 
 export const routes: Routes = [
     {
@@ -39,6 +38,28 @@ export const routes: Routes = [
                 loadComponent: () => import('@features/auth/pages/register/register').then((m) => m.Register),
                 title: 'Kayıt Ol'
             },
+        ]
+    },
+    {
+        path: 'admin',
+        loadComponent: () => import('@features/admin/admin/admin').then((m) => m.Admin),
+        title: 'Admin',
+        children: [
+            {
+                path: '',
+                loadComponent: () => import('@features/admin/pages/dashboard/dashboard').then((m) => m.Dashboard),
+                title: 'Yönetim Paneli'
+            },
+            {
+                path: 'kinds',
+                loadComponent: () => import('@features/admin/pages/kinds/kinds').then((m) => m.Kinds),
+                title: 'Türler'
+            },
+            {
+                path: 'members',
+                loadComponent: () => import('@features/admin/pages/members/members').then((m) => m.Members),
+                title: 'Üyeler'
+            }
         ]
     }
 ];

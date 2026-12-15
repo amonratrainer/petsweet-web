@@ -1,0 +1,8 @@
+<p>admin works!</p>
+<div class="flex items-center p-4 gap-4">
+    <a class="btn btn-primary" [routerLink]="['','admin']">Dashboard</a>
+    <a class="btn btn-accent" [routerLink]="['','admin', 'kinds']">Türler</a>
+    <a class="btn btn-accent" [routerLink]="['','admin', 'members']">Üyeler</a>
+    <input type="checkbox" value="light" class="toggle theme-controller" />
+</div>
+<router-outlet />

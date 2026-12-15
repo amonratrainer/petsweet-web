@@ -76,7 +76,13 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "fileReplacements": [
+                {
+                  "replace": "./environments/environment.ts",
+                  "with": "./environments/environment.prod.ts"
+                }
+              ]
             },
             "development": {
               "optimization": false,
@@ -93,7 +99,10 @@
               "buildTarget": "PetSweetWeb:build:production"
             },
             "development": {
-              "buildTarget": "PetSweetWeb:build:development"
+              "buildTarget": "PetSweetWeb:build:development",
+              "ssl": true,
+              "sslCert": "./.certs/localhost.pem",
+              "sslKey": "./.certs/localhost-key.pem"
             }
           },
           "defaultConfiguration": "development"

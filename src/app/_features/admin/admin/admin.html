@@ -1,8 +1,52 @@
-<p>admin works!</p>
-<div class="flex items-center p-4 gap-4">
-    <a class="btn btn-primary" [routerLink]="['','admin']">Dashboard</a>
-    <a class="btn btn-accent" [routerLink]="['','admin', 'kinds']">Türler</a>
-    <a class="btn btn-accent" [routerLink]="['','admin', 'members']">Üyeler</a>
-    <input type="checkbox" value="light" class="toggle theme-controller" />
+@let user = authService.user;
+<div class="bg-base-200 shadow-sm mb-4">
+    <div class="navbar container mx-auto gap-4 items-center">
+
+        <div class="flex-none">
+            <app-logo></app-logo>
+        </div>
+        <div class="flex-1">
+            <ul class="menu menu-horizontal px-1">
+                <li>
+                    <a [routerLink]="['','admin']">
+                        <i class="fa fa-home"></i>
+                        Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a [routerLink]="['','admin', 'kinds']">
+                        <i class="fa fa-paw"></i>
+                        Tür Yönetimi
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+        <div class="flex-none">
+            <ul class="menu menu-horizontal px-1">
+                <li>
+                    <div class="flex items-center gap-1">
+                        <i class="fa fa-user"></i>
+                        {{user?.name}}
+                    </div>
+                </li>
+                <li>
+                    <a [routerLink]="['','admin', 'kinds']">
+                        <i class="fa fa-power-off"></i>
+                        Oturumu Kapat
+                    </a>
+                </li>
+                <li>
+                    <div class="flex items-center gap-1">
+                        <i class="fa fa-moon"></i>
+                        <input type="checkbox" value="light" class="toggle theme-controller" />
+                        <i class="fa fa-sun"></i>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
 </div>
-<router-outlet />
+<div class="container mx-auto">
+    <router-outlet />
+</div>

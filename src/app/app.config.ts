@@ -1,9 +1,9 @@
 import { isPlatformBrowser } from '@angular/common';
 import {
-  APP_INITIALIZER,
   ApplicationConfig,
   inject,
   PLATFORM_ID,
+  provideAppInitializer,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
@@ -16,18 +16,14 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideClientHydration(),
-    {
-      provide: APP_INITIALIZER,
-      multi: true,
-      useValue: async () => {
-        const platformId = inject(PLATFORM_ID);
-        if (!isPlatformBrowser(platformId)) {
-          return;
-        }
-
-        const authService = inject(AuthService);
-        await authService.refreshToken();
+    provideAppInitializer(async () => {
+      const platformId = inject(PLATFORM_ID);
+      if (!isPlatformBrowser(platformId)) {
+        return;
       }
-    }
+      const authService = inject(AuthService);
+      await authService.refreshToken();
+    })
+
   ]
 };

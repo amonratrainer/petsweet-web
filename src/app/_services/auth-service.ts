@@ -10,7 +10,7 @@ import { LoginFormModel } from '@models/login-form-model';
 @Service()
 export class AuthService {
 
-    
+
     private readonly httpClient = inject(HttpClient);
     private readonly _user = signal<User | null>(null);
     private readonly _accessToken = signal<string | null>(null);
@@ -21,6 +21,10 @@ export class AuthService {
 
     get user() {
         return this._user();
+    }
+
+    get token(): string | null {
+        return this._accessToken();
     }
 
     async accessToken(model: LoginFormModel): Promise<AccessTokenResult> {
@@ -42,6 +46,19 @@ export class AuthService {
         catch (e) {
             this._user.set(null);
         }
+    }
+
+    async logOut(): Promise<boolean> {
+        try {
+            await lastValueFrom(this.httpClient.post(`${environment.apiBaseUrl}/api/auth/logout`, {}, { withCredentials: true }));
+            this._user.set(null);
+            this._accessToken.set(null);
+            return Promise.resolve(true);
+        }
+        catch (e) {
+            return Promise.resolve(false);
+        }
+
     }
 
     private createLogin(accessToken: string | null) {

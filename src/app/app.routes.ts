@@ -56,7 +56,7 @@ export const routes: Routes = [
             {
                 path: 'kinds',
                 loadComponent: () => import('@features/admin/pages/kinds/kinds').then((m) => m.Kinds),
-                title: 'Türler'
+                title: 'Tür Yönetimi'
             },
             {
                 path: 'members',

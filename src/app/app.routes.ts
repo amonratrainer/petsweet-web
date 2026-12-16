@@ -1,4 +1,6 @@
 import { Routes } from '@angular/router';
+import { adminGuard } from '@core/admin-guard';
+import { authGuard } from '@core/auth-guard';
 
 export const routes: Routes = [
     {
@@ -44,6 +46,7 @@ export const routes: Routes = [
         path: 'admin',
         loadComponent: () => import('@features/admin/admin/admin').then((m) => m.Admin),
         title: 'Admin',
+        canActivate: [authGuard, adminGuard],
         children: [
             {
                 path: '',

@@ -1,1 +1,23 @@
-<p>login works!</p>
+<form novalidate (submit)="submit($event)">
+  <fieldset class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4 shadow">
+    <div class="text-4xl">
+      <i class="fa fa-right-to-bracket"></i>
+    </div>
+    <div class="text-2xl">Kullanıcı Girişi</div>
+    <div class="divider"></div>
+    <label class="label">E-posta</label>
+    <input type="email" class="input" placeholder="e-posta adresinizi yazınız..." [formField]="form.userName" />
+    @if(form.userName().invalid() && form.userName().touched()){
+    <app-form-validation-message [errors]="form.userName().errors()"></app-form-validation-message>
+    }
+    <label class="label">Parola</label>
+    <input type="password" class="input" placeholder="parolanızı yazınız..." [formField]="form.password" />
+    @if(form.password().invalid() && form.password().touched()){
+    <app-form-validation-message [errors]="form.password().errors()"></app-form-validation-message>
+    }
+    <button class="btn btn-primary mt-4" [disabled]="form().invalid()">
+      <i class="fa fa-right-to-bracket"></i>
+      Giriş Yap
+    </button>
+  </fieldset>
+</form>

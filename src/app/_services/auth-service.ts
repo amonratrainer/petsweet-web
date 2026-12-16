@@ -10,8 +10,8 @@ import { LoginFormModel } from '@models/login-form-model';
 @Service()
 export class AuthService {
 
+    
     private readonly httpClient = inject(HttpClient);
-
     private readonly _user = signal<User | null>(null);
     private readonly _accessToken = signal<string | null>(null);
 
@@ -25,9 +25,8 @@ export class AuthService {
 
     async accessToken(model: LoginFormModel): Promise<AccessTokenResult> {
         try {
-            const result = await lastValueFrom(this.httpClient.post<AccessTokenResult>(`${environment.apiBaseUrl}/api/auth/access-token`, model));
-            this._accessToken.set(result.accessToken);
-            this.createLogin();
+            const result = await lastValueFrom(this.httpClient.post<AccessTokenResult>(`${environment.apiBaseUrl}/api/auth/access-token`, model, { withCredentials: true }));
+            this.createLogin(result.accessToken);
             return result;
         }
         catch (error) {
@@ -35,7 +34,18 @@ export class AuthService {
         }
     }
 
-    private createLogin() {
+    async refreshToken(): Promise<void> {
+        try {
+            const result = await lastValueFrom(this.httpClient.post<AccessTokenResult>(`${environment.apiBaseUrl}/api/auth/refresh-token`, {}, { withCredentials: true }));
+            this.createLogin(result.accessToken);
+        }
+        catch (e) {
+            this._user.set(null);
+        }
+    }
+
+    private createLogin(accessToken: string | null) {
+        this._accessToken.set(accessToken);
         if (this._accessToken() === null) {
             this._user.set(null);
             return;
